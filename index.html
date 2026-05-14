@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💕 Sana Özel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff6eb4;
+  --rose:#ff3d8a;
+  --bg1:#fff0f8;
+  --bg2:#fde8f0;
+  --bg3:#f5e8ff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:
+  linear-gradient(
+    160deg,
+    var(--bg1) 0%,
+    var(--bg2) 45%,
+    var(--bg3) 100%
+  );
+
+  transition:
+    background 2.5s ease;
+}
+
+.bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.float{
+  position:absolute;
+  opacity:.10;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{
+    transform:translateY(110vh) rotate(0deg);
+  }
+  to{
+    transform:translateY(-15vh) rotate(360deg);
+  }
+}
+
+.card{
+  position:relative;
+  z-index:10;
+
+  width:90%;
+  max-width:430px;
+
+  padding:50px 40px;
+
+  border-radius:35px;
+
+  background:rgba(255,255,255,.80);
+
+  backdrop-filter:blur(18px);
+
+  border:2px solid rgba(255,110,180,.22);
+
+  box-shadow:
+  0 10px 60px rgba(255,61,138,.15);
+
+  text-align:center;
+
+  animation:cardIn .8s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes cardIn{
+  from{
+    opacity:0;
+    transform:translateY(30px) scale(.8);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+.title{
+  font-family:'Pacifico',cursive;
+  color:var(--rose);
+  font-size:2.5rem;
+  margin-bottom:8px;
+}
+
+.sub{
+  color:#cc5d92;
+  opacity:.7;
+  font-size:.8rem;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:35px;
+}
+
+.btns{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.btn{
+  border:none;
+  border-radius:999px;
+
+  padding:16px 20px;
+
+  font-family:'Nunito',sans-serif;
+  font-size:1rem;
+  font-weight:900;
+
+  cursor:pointer;
+
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:translateY(-4px) scale(1.03);
+}
+
+.btn:active{
+  transform:scale(.95);
+}
+
+.b1{
+  color:white;
+  background:linear-gradient(135deg,#ff6eb4,#ff3d8a);
+}
+
+.b2{
+  color:#8d0050;
+  background:linear-gradient(135deg,#ffd6e8,#ffb3d1);
+}
+
+.b3{
+  color:white;
+  background:linear-gradient(135deg,#d59cff,#b04cff);
+}
+
+.ov{
+  position:fixed;
+  inset:0;
+
+  display:none;
+  align-items:center;
+  justify-content:center;
+
+  z-index:100;
+
+  padding:20px;
+}
+
+.ov.active{
+  display:flex;
+}
+
+.secret-bg{
+  background:rgba(255,210,230,.35);
+  backdrop-filter:blur(10px);
+}
+
+.secret-box{
+  width:100%;
+  max-width:380px;
+
+  background:white;
+
+  border-radius:32px;
+
+  padding:40px 30px;
+
+  text-align:center;
+
+  animation:pop .4s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes pop{
+  from{
+    transform:scale(.6);
+    opacity:0;
+  }
+  to{
+    transform:none;
+    opacity:1;
+  }
+}
+
+.secret-icon{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.secret-title{
+  font-family:'Pacifico',cursive;
+  color:var(--rose);
+  font-size:1.5rem;
+  margin-bottom:14px;
+}
+
+.secret-text{
+  line-height:1.8;
+  color:#666;
+  white-space:pre-wrap;
+}
+
+.close{
+  margin-top:20px;
+
+  border:none;
+  border-radius:999px;
+
+  padding:12px 26px;
+
+  background:linear-gradient(135deg,#ff6eb4,#ff3d8a);
+
+  color:white;
+
+  font-weight:900;
+
+  cursor:pointer;
+}
+
+.hug-bg{
+  background:rgba(255,220,235,.45);
+  backdrop-filter:blur(12px);
+}
+
+.hug-box{
+  width:100%;
+  max-width:370px;
+
+  background:white;
+
+  border-radius:34px;
+
+  padding:40px 30px;
+
+  text-align:center;
+
+  position:relative;
+
+  overflow:hidden;
+
+  animation:pop .45s cubic-bezier(.34,1.56,.64,1);
+}
+
+.corner{
+  position:absolute;
+  font-size:1.5rem;
+  animation:floaty 2.5s ease-in-out infinite;
+}
+
+@keyframes floaty{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-12px);
+  }
+}
+
+.c1{top:8px;left:10px;}
+.c2{top:8px;right:10px;}
+.c3{bottom:8px;left:12px;}
+.c4{bottom:8px;right:12px;}
+
+.hug-img{
+  width:180px;
+  height:180px;
+
+  object-fit:contain;
+
+  display:block;
+
+  margin:0 auto 10px;
+
+  image-rendering:pixelated;
+
+  animation:
+  bounce .7s cubic-bezier(.34,1.56,.64,1),
+  wobble 2s ease-in-out infinite;
+
+  filter:
+  drop-shadow(0 10px 18px rgba(255,105,180,.25));
+}
+
+@keyframes bounce{
+  from{
+    opacity:0;
+    transform:scale(.4) translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+@keyframes wobble{
+  0%,100%{
+    transform:rotate(-4deg) scale(1);
+  }
+  50%{
+    transform:rotate(4deg) scale(1.05);
+  }
+}
+
+.hug-title{
+  font-family:'Pacifico',cursive;
+  color:var(--rose);
+  font-size:1.5rem;
+  margin-top:5px;
+}
+
+.hug-sub{
+  margin-top:8px;
+  color:#dd6b9f;
+  font-weight:800;
+}
+
+.rain-bg{
+  background:rgba(40,0,25,.65);
+  backdrop-filter:blur(4px);
+
+  flex-direction:column;
+  gap:20px;
+}
+
+.rain-title{
+  color:white;
+  font-family:'Pacifico',cursive;
+  font-size:2rem;
+}
+
+.rain-stop{
+  border:none;
+  border-radius:999px;
+
+  padding:14px 28px;
+
+  font-weight:900;
+
+  cursor:pointer;
+}
+
+.drop{
+  position:fixed;
+  top:-60px;
+
+  z-index:120;
+
+  pointer-events:none;
+
+  animation:rain linear forwards;
+}
+
+@keyframes rain{
+  to{
+    transform:translateY(115vh) rotate(220deg);
+    opacity:0;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="card">
+
+  <div class="title">💖 Sana Özel</div>
+
+  <div class="sub">
+    SADECE SENİN İÇİN
+  </div>
+
+  <div class="btns">
+
+    <button class="btn b1" onclick="openSecret()">
+      💌 Gizli Mesaj
+    </button>
+
+    <button class="btn b2" onclick="openHug()">
+      🤗 Sarılma Modu
+    </button>
+
+    <button class="btn b3" onclick="openRain()">
+      🌧️ Aşk Yağmuru
+    </button>
+
+  </div>
+
+</div>
+
+<!-- SECRET -->
+
+<div class="ov secret-bg" id="secretOv">
+
+  <div class="secret-box">
+
+    <div class="secret-icon">💌</div>
+
+    <div class="secret-title">
+      Gizli Mesaj
+    </div>
+
+    <div class="secret-text" id="secretText"></div>
+
+    <button class="close" onclick="closeSecret()">
+      Kapat 💕
+    </button>
+
+  </div>
+
+</div>
+
+<!-- HUG -->
+
+<div class="ov hug-bg" id="hugOv">
+
+  <div class="hug-box">
+
+    <div class="corner c1">💕</div>
+    <div class="corner c2">💖</div>
+    <div class="corner c3">🌸</div>
+    <div class="corner c4">✨</div>
+
+    <img
+      src="tatlisey.jpeg"
+      class="hug-img"
+      alt="tatli"
+    >
+
+    <div class="hug-title">
+      Sana Sarılıyorum 😭
+    </div>
+
+    <div class="hug-sub">
+      Aşkım seni çok seviyorum 🩷
+    </div>
+
+    <button class="close" onclick="closeHug()">
+      Keşke gerçekten sarılabilsem şuan (buraya basarak çıkabilirsin) 🥺
+    </button>
+
+  </div>
+
+</div>
+
+<!-- RAIN -->
+
+<div class="ov rain-bg" id="rainOv">
+
+  <div class="rain-title">
+    💝 Aşk Yağmuru 💝
+  </div>
+
+  <button class="rain-stop" onclick="closeRain()">
+    ☀️ Yağmuru Durdur
+  </button>
+
+</div>
+
+<script>
+
+const bg = document.getElementById("bg");
+
+const emojis = [
+"💕","💖","💗","💓","🌸","✨","🩷","💞"
+];
+
+for(let i=0;i<40;i++){
+
+  const el = document.createElement("div");
+
+  el.className = "float";
+
+  el.textContent =
+  emojis[Math.floor(Math.random()*emojis.length)];
+
+  el.style.left = Math.random()*100 + "vw";
+
+  el.style.fontSize =
+  (.8 + Math.random()*1.5) + "rem";
+
+  el.style.animationDuration =
+  (10 + Math.random()*15) + "s";
+
+  el.style.animationDelay =
+  (-Math.random()*20) + "s";
+
+  bg.appendChild(el);
+}
+
+let message =
+`Canım sevgilim, Sana bunları yanındayken söylemek isterdim ama şuan maalesef elimden bunlar geliyor. Sen gerçekten benim bu hayatta sahip olabileceğim en güzel şeysin.  Çok komik, zeki ve güzelsin (ayrıca büyük bicepslerin var ahahahshaxh). Seni çok seviyorum... Keşke şuan sana sarılabilsem, elini tutabilsem. Seni gerçekten çok özledim. Eminim ki bu 1 sene çok hızlı ve güzel geçicek ve bu 1 sene sonra hiç ayrı kalmıcaz, hergün birlikte çok eğlenicez :)) Seni çok seviyorum sevgilim💕 İyi ki varsın🌸`;
+
+function openSecret(){
+
+  document
+  .getElementById("secretText")
+  .textContent = message;
+
+  document
+  .getElementById("secretOv")
+  .classList
+  .add("active");
+}
+
+function closeSecret(){
+
+  document
+  .getElementById("secretOv")
+  .classList
+  .remove("active");
+}
+
+function openHug(){
+
+  document
+  .getElementById("hugOv")
+  .classList
+  .add("active");
+}
+
+function closeHug(){
+
+  document
+  .getElementById("hugOv")
+  .classList
+  .remove("active");
+}
+
+const rainEmojis = [
+"💕","💖","💗","💞","🩷","🌸","✨"
+];
+
+let rainInterval = null;
+
+function openRain(){
+
+  document
+  .getElementById("rainOv")
+  .classList
+  .add("active");
+
+  stopRain();
+
+  rainInterval = setInterval(()=>{
+
+    const drop =
+    document.createElement("div");
+
+    drop.className = "drop";
+
+    drop.textContent =
+    rainEmojis[
+      Math.floor(
+        Math.random()*rainEmojis.length
+      )
+    ];
+
+    const duration =
+    2 + Math.random()*3;
+
+    drop.style.left =
+    Math.random()*100 + "vw";
+
+    drop.style.fontSize =
+    (1 + Math.random()*2) + "rem";
+
+    drop.style.animationDuration =
+    duration + "s";
+
+    document.body.appendChild(drop);
+
+    setTimeout(()=>{
+      drop.remove();
+    }, duration*1000);
+
+  },100);
+}
+
+function closeRain(){
+
+  document
+  .getElementById("rainOv")
+  .classList
+  .remove("active");
+
+  stopRain();
+}
+
+function stopRain(){
+
+  clearInterval(rainInterval);
+
+  document
+  .querySelectorAll(".drop")
+  .forEach(e=>e.remove());
+}
+
+document
+.querySelectorAll(".ov")
+.forEach(ov=>{
+
+  ov.addEventListener("click",(e)=>{
+
+    if(e.target === ov){
+
+      ov.classList.remove("active");
+
+      if(ov.id === "rainOv"){
+        stopRain();
+      }
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>
